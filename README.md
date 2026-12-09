@@ -1,7 +1,7 @@
 # rigvet.github.io
 
 The website of [Rigvet](https://github.com/rigvet/rigvet), published at **https://rigvet.github.io/**: the homepage
-with download links for the latest release, plus the **Rigvet web tools** (speed test & diagnostics, PDF & formatting)
+with download links for the latest release, plus the **Rigvet web tools** (speed test & diagnostics, browser & device info)
 that run in the browser.
 
 Static and dependency-free. The page is generated, not hand-edited: download links, version, file sizes and SHA-256
@@ -18,9 +18,9 @@ hashes come from the latest **published** release of [rigvet/rigvet](https://git
   (`packaging/icon/make_icon.py` and the `Logo` drawing in `src/Rigvet.App/Assets/Icons.axaml` in rigvet/rigvet);
   change them together.
 - `site/web/`: the **Rigvet web tools**, plain HTML pages copied as-is: `web/speedtest/` (speed test, connection info,
-  DNS over HTTPS, network commands) and `web/pdf-tools/` (PDF merge/split and text/format tools, ported from
-  OneTabTools). Shared controls are in `web/web.css`; third-party libraries are vendored in `web/vendor/` (versions and
-  SHA-256 in its README, checked by CI; no CDNs). The sidebar markup is repeated in `index.template.html` and both
+  DNS over HTTPS, network commands) and `web/browser-info/` (what any site can read about the browser and device
+  without a permission prompt, and the fingerprint it adds up to; computed locally). Shared controls are in
+  `web/web.css`. No third-party libraries or CDNs. The sidebar markup is repeated in `index.template.html` and both
   pages: change all three together.
 - `tests/fixtures/`: a recorded release and `SHA256SUMS`, for building the page offline in CI.
 
@@ -28,7 +28,7 @@ hashes come from the latest **published** release of [rigvet/rigvet](https://git
 
 - Same look as the app: neutral greys, red as the only accent, 2 px corners, flat sections separated by thin horizontal
   rules (no card boxes), a short red rule under titles.
-- The web tools send nothing until the user presses a button, and load libraries only from `site/web/vendor/`.
+- The web tools send nothing until the user presses a button, and load no third-party code.
   Every network request is listed in the app's [PRIVACY.md](https://github.com/rigvet/rigvet/blob/main/PRIVACY.md).
 
 ## Deployment
