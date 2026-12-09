@@ -1,0 +1,82 @@
+name: Pages
+
+# Builds https://rigvet.github.io/ from site/index.template.html plus the data of the latest published release of
+# rigvet/rigvet (version, date, download links, sizes, SHA-256), then deploys it to GitHub Pages. It always deploys:
+# with no published release yet, the page says so.
+#
+# Triggers:
+# - a push to main (template, styles, web tools or this workflow changed)
+# - rigvet/rigvet's site.yml, after a release there is published, edited, unpublished or deleted (workflow_dispatch)
+# - manually (Actions -> Pages -> Run workflow), optionally for a specific release tag
+# - daily, as a safety net (and the only trigger for new releases if SITE_DISPATCH_TOKEN isn't set in rigvet/rigvet)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag of rigvet/rigvet to build for (empty = latest published release)'
+        required: false
+        default: ''
+  schedule:
+    - cron: '17 4 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the generator offline
+        run: |
+          set -euo pipefail
+          python3 site/build.py --release-json tests/fixtures/release.json --sums-file tests/fixtures/SHA256SUMS --out _site-release
+          python3 site/build.py --no-release --out _site-none
+          grep -q 'rigvet-9.8.7-win-x64-setup.exe' _site-release/index.html
+          grep -q '53b28e05c93e21121886814d550721bf323911c5708b9f8aff66451f91ed22ec' _site-release/index.html
+          grep -q 'No release published yet' _site-none/index.html
+          ! grep -n '{{\|<!-- if:\|<!-- end:' _site-release/index.html _site-none/index.html
+          # Web tools are copied as-is, and their vendored libraries must match site/web/vendor/README.md.
+          test -f _site-release/web/speedtest/index.html
+          test -f _site-release/web/pdf-tools/index.html
+          grep -q 'web/speedtest/' _site-release/index.html
+          (cd site/web/vendor && awk -F'|' '/^\| `[a-z.-]+\.js`/ { gsub(/[` ]/, "", $2); gsub(/[` ]/, "", $5); print $5 "  " $2 }' README.md | sha256sum -c -)
+
+      - name: Generate site from the rigvet/rigvet release
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          if [ -n "${TAG:-}" ]; then
+            python3 site/build.py --out _site --tag "$TAG"
+          else
+            python3 site/build.py --out _site
+          fi
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
