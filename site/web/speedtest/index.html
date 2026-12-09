@@ -62,7 +62,7 @@
         <li><a href="../../#download"><svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L5 7m3 3 3-3M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</a></li>
         <li><a href="../../#features"><svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM9 9h4.5v4.5H9z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Features</a></li>
         <li><a href="../../#about"><svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v4M8 4.6v.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>About</a></li>
-        <li><a href="https://github.com/rigvet/rigvet"><svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Source</a></li>
+        <li><a href="https://github.com/rigvet/rigvet" target="_blank" rel="noopener"><svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Source</a></li>
       </ul>
       <details class="nav-group" open>
         <summary><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1.5 6.5 5 3 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Rigvet web tools</summary>
@@ -153,16 +153,16 @@
       <ul class="cmds" id="cmds"></ul>
     </section>
 
-    <p class="note">Privacy: this page contacts <code>speed.cloudflare.com</code> only when you press Start or Look up, and <code>cloudflare-dns.com</code> only when you run a DNS lookup. No analytics, no geolocation services, nothing stored. Method and code: <a href="https://github.com/rigvet/rigvet/tree/main/site/web">site/web</a>.</p>
+    <p class="note">Privacy: this page contacts <code>speed.cloudflare.com</code> only when you press Start or Look up, and <code>cloudflare-dns.com</code> only when you run a DNS lookup. No analytics, no geolocation services, nothing stored. Method and code: <a href="https://github.com/rigvet/rigvet/tree/main/site/web" target="_blank" rel="noopener">site/web</a>.</p>
   </main>
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p>MIT license · © 2026 <a href="https://kochetovmike.github.io/">Michael Kochetov</a>, Austria</p>
+      <p>MIT license · © 2026 <a href="https://kochetovmike.github.io/" target="_blank" rel="noopener">Michael Kochetov</a>, Austria</p>
       <ul class="footer-links">
         <li><a href="../../">Rigvet</a></li>
-        <li><a href="https://github.com/rigvet/rigvet">Source</a></li>
-        <li><a href="https://github.com/rigvet/rigvet/blob/main/PRIVACY.md">Privacy</a></li>
+        <li><a href="https://github.com/rigvet/rigvet" target="_blank" rel="noopener">Source</a></li>
+        <li><a href="https://github.com/rigvet/rigvet/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy</a></li>
       </ul>
     </div>
   </footer>
@@ -415,6 +415,7 @@ function renderConn() {
     const lat = Number(conn.lat), lon = Number(conn.lon);
     const a = document.createElement('a');
     a.href = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=10/${lat}/${lon}`;
+    a.target = '_blank';
     a.rel = 'noopener';
     a.textContent = `${lat.toFixed(3)}, ${lon.toFixed(3)}`;
     coords.appendChild(a);
