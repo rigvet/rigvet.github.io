@@ -293,6 +293,7 @@ h3 { font-size: 1rem; }
 /* Download */
 .download-grid { display: grid; gap: 0.75rem 1.5rem; }
 @media (min-width: 720px) { .download-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 960px) { .download-grid { grid-template-columns: 1fr 1fr 1fr; } }
 /* A download or tool entry: no box, just a rule above it as wide as the entry. */
 .dl-card {
   display: flex;
@@ -306,8 +307,7 @@ h3 { font-size: 1rem; }
 .setup-missing p { margin: 0.5rem 0 0; color: var(--muted); }
 .asset-name code { font-size: 0.8rem; color: var(--muted); word-break: break-all; }
 [hidden] { display: none !important; }
-.store-note { display: flex; align-items: flex-start; gap: 0.5rem; margin: 1.25rem 0 0; max-width: 46rem; color: var(--muted); font-size: 0.9rem; }
-.store-icon { width: 16px; height: 16px; flex: none; margin-top: 0.15em; color: var(--text); }
+.btn-icon { width: 16px; height: 16px; flex: none; }
 .verify { margin-top: 1.5rem; max-width: 46rem; color: var(--muted); font-size: 0.9rem; }
 .verify summary { cursor: pointer; color: var(--text); font-weight: 600; }
 .verify p { margin: 0.75rem 0 0; }
