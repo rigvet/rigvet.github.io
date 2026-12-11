@@ -308,6 +308,7 @@ h3 { font-size: 1rem; }
 .asset-name code { font-size: 0.8rem; color: var(--muted); word-break: break-all; }
 [hidden] { display: none !important; }
 .btn-icon { width: 16px; height: 16px; flex: none; }
+.btn:has(> .btn-icon) { flex-wrap: nowrap; }
 .verify { margin-top: 1.5rem; max-width: 46rem; color: var(--muted); font-size: 0.9rem; }
 .verify summary { cursor: pointer; color: var(--text); font-weight: 600; }
 .verify p { margin: 0.75rem 0 0; }
