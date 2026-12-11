@@ -14,6 +14,8 @@
   --success: #3DDC97;
   --warning: #FFB020;
   --danger: #FF5C70;
+  --store-blue: #0078D4;
+  --store-blue-hover: #106EBE;
 
   --radius: 2px;
   --wrap: 1080px;
@@ -309,6 +311,8 @@ h3 { font-size: 1rem; }
 [hidden] { display: none !important; }
 .btn-icon { width: 16px; height: 16px; flex: none; }
 .btn:has(> .btn-icon) { flex-wrap: nowrap; }
+.btn-store { background: var(--store-blue); color: #FFFFFF; }
+.btn-store:hover { background: var(--store-blue-hover); color: #FFFFFF; }
 .verify { margin-top: 1.5rem; max-width: 46rem; color: var(--muted); font-size: 0.9rem; }
 .verify summary { cursor: pointer; color: var(--text); font-weight: 600; }
 .verify p { margin: 0.75rem 0 0; }
