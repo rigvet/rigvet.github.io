@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rigvet web app</title>
+  <meta name="description" content="Rigvet in the browser: device check, system, battery, CPU, GPU, memory, displays, network speed test, DNS, storage benchmark, image checksum, device tests and a developer toolbox. In English, German and Russian. Installable as an app on Windows, macOS, Linux, Android and iOS. Runs locally; nothing is sent until you press a button.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0F0F0F">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Rigvet">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="app.css">
+  <!-- Set the saved theme before the first paint, so a light-theme user never sees a dark flash. -->
+  <script>try{var t=localStorage.getItem('rigvet-app-theme');document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#view" data-i18n="Skip to content">Skip to content</a>
+  <div class="layout app-layout">
+  <aside class="sidenav app-nav">
+    <div class="app-top">
+      <a class="brand" href="#/" data-i18n-aria="Rigvet web app home" aria-label="Rigvet web app home">
+        <img src="../favicon.svg" alt="" width="24" height="24">
+        <span>Rig<span class="brand-accent">vet</span> <span class="brand-sub">web</span></span>
+      </a>
+      <button class="nav-toggle btn btn-secondary btn-sm" type="button" aria-controls="app-menu" aria-expanded="false" data-i18n="Menu">Menu</button>
+    </div>
+
+    <!-- How to install this page as an app. Filled in by js/install.js for the browser in use; hidden once installed. -->
+    <section class="install" id="install" aria-labelledby="install-title" hidden>
+      <div class="install-head"><h2 id="install-title" data-i18n="Install as an app">Install as an app</h2><button class="link-btn" id="install-hide" type="button" data-i18n="Hide">Hide</button></div>
+      <p id="install-how"></p>
+      <button class="btn btn-primary btn-sm" id="install-btn" type="button" hidden data-i18n="Install Rigvet">Install Rigvet</button>
+      <details>
+        <summary data-i18n="Other browsers">Other browsers</summary>
+        <ul>
+          <li data-i18n-html="&lt;b&gt;Chrome, Edge&lt;/b&gt; (Windows, macOS, Linux, ChromeOS): install icon at the right of the address bar, or the menu → &lt;i&gt;Install Rigvet&lt;/i&gt;."></li>
+          <li data-i18n-html="&lt;b&gt;Safari on Mac&lt;/b&gt; (macOS 14+): File → &lt;i&gt;Add to Dock&lt;/i&gt;."></li>
+          <li data-i18n-html="&lt;b&gt;iPhone, iPad&lt;/b&gt;: Share → &lt;i&gt;Add to Home Screen&lt;/i&gt;."></li>
+          <li data-i18n-html="&lt;b&gt;Android&lt;/b&gt; (Chrome, Edge, Samsung Internet): menu → &lt;i&gt;Install app&lt;/i&gt; or &lt;i&gt;Add to Home screen&lt;/i&gt;."></li>
+          <li data-i18n-html="&lt;b&gt;Firefox&lt;/b&gt;: can't install web apps on most systems; use one of the browsers above."></li>
+        </ul>
+        <p data-i18n="Once installed it opens in its own window and works offline (the network tools still need a connection).">Once installed it opens in its own window and works offline (the network tools still need a connection).</p>
+      </details>
+    </section>
+
+    <nav data-i18n-aria="Rigvet web app" aria-label="Rigvet web app" id="app-menu" class="app-menu"></nav>
+  </aside>
+
+  <div class="content">
+    <!-- Top bar like the desktop app's: tagline left, language and theme switches right. -->
+    <div class="wrap">
+      <div class="topbar">
+        <span class="topbar-tag" data-i18n="One tool to rule them all: vet any device, test the network, and more.">One tool to rule them all: vet any device, test the network, and more.</span>
+        <div class="topbar-actions">
+          <div class="lang">
+            <button class="chrome-btn" id="lang-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu" data-i18n-title="Change language" data-i18n-aria="Change language">
+              <span class="flag" id="lang-flag"></span><b id="lang-code">EN</b>
+              <svg class="chev-down" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4,8.6 L12,14.2 L17.6,8.6 L19,10 L12,17 L5,10 Z" fill="currentColor"/></svg>
+            </button>
+            <ul class="lang-menu" id="lang-menu" role="menu" hidden></ul>
+          </div>
+          <button class="icon-btn" id="theme-btn" type="button">
+            <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12,8 A4,4 0 1 1 12,16 A4,4 0 1 1 12,8 Z M11,1.5 H13 V4.5 H11 Z M11,19.5 H13 V22.5 H11 Z M1.5,11 H4.5 V13 H1.5 Z M19.5,11 H22.5 V13 H19.5 Z M17.303,15.889 L19.425,18.011 L18.011,19.425 L15.889,17.303 Z M17.303,8.111 L19.425,5.989 L18.011,4.575 L15.889,6.697 Z M6.697,15.889 L4.575,18.011 L5.989,19.425 L8.111,17.303 Z M6.697,8.111 L4.575,5.989 L5.989,4.575 L8.111,6.697 Z" fill="currentColor"/></svg>
+            <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21,12.79 A9,9 0 1 1 11.21,3 A7,7 0 0 0 21,12.79 Z" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <p class="app-banner" id="app-banner" role="status" hidden></p>
+    <main id="view" class="wrap tool-page" tabindex="-1">
+      <noscript><p>The Rigvet web app needs JavaScript. The <a href="../#download">Windows app</a> doesn't.</p></noscript>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div class="footer-credit">
+          <p><span data-i18n="MIT license">MIT license</span> · © 2026 <a href="https://kochetovmike.github.io/" target="_blank" rel="noopener">Michael Kochetov</a>, <span data-i18n="Austria">Austria</span></p>
+          <p class="ai-note" data-i18n="Developed with the help of AI tools: Claude and Gemini (Antigravity).">Developed with the help of AI tools: Claude and Gemini (Antigravity).</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="../" data-i18n="Rigvet website">Rigvet website</a></li>
+          <li><a href="https://github.com/rigvet/rigvet.github.io/tree/main/site/app" target="_blank" rel="noopener" data-i18n="Source">Source</a></li>
+          <li><a href="https://github.com/rigvet/rigvet/blob/main/PRIVACY.md" target="_blank" rel="noopener" data-i18n="Privacy">Privacy</a></li>
+        </ul>
+      </div>
+    </footer>
+  </div>
+  </div>
+</body>
+</html>
