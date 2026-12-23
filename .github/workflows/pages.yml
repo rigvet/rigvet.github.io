@@ -5,7 +5,7 @@ name: Pages
 # with no published release yet, the page says so.
 #
 # Triggers:
-# - a push to main (template, styles, web tools or this workflow changed)
+# - a push to main (template, styles, web app or this workflow changed)
 # - rigvet/rigvet's site.yml, after a release there is published, edited, unpublished or deleted (workflow_dispatch)
 # - manually (Actions -> Pages -> Run workflow), optionally for a specific release tag
 # - daily, as a safety net (and the only trigger for new releases if SITE_DISPATCH_TOKEN isn't set in rigvet/rigvet)
@@ -44,12 +44,39 @@ jobs:
           grep -q '53b28e05c93e21121886814d550721bf323911c5708b9f8aff66451f91ed22ec' _site-release/index.html
           grep -q 'No release published yet' _site-none/index.html
           ! grep -n '{{\|<!-- if:\|<!-- end:' _site-release/index.html _site-none/index.html
-          # Web tools are copied as-is.
-          test -f _site-release/web/speedtest/index.html
-          test -f _site-release/web/browser-info/index.html
-          grep -q 'web/speedtest/' _site-release/index.html
-          grep -q 'web/browser-info/' _site-release/index.html
+          # The old web tools are gone; their URLs only redirect into the web app.
+          grep -q 'url=../../app/#/speedtest' _site-release/web/speedtest/index.html
+          grep -q 'url=../../app/#/system' _site-release/web/browser-info/index.html
+          ! grep -q 'web/speedtest/\|web/browser-info/' _site-release/index.html
+          ! test -e _site-release/web/web.css
+          # The web app (PWA) is copied as-is and linked from the download section.
+          test -f _site-release/app/index.html
+          test -f _site-release/app/manifest.webmanifest
+          test -f _site-release/app/sw.js
+          test -f _site-release/app/icons/icon-512.png
+          grep -q 'href="app/"' _site-release/index.html
+          python3 -c "import json; m = json.load(open('_site-release/app/manifest.webmanifest')); assert m['start_url'] and m['icons']"
+          # Every file the service worker precaches must exist, or installing it fails.
+          python3 - <<'PY'
+          import re, pathlib
+          app = pathlib.Path('_site-release/app')
+          files = re.findall(r"^\s+'([^']+)',$", (app / 'sw.js').read_text(), re.M)
+          missing = [f for f in files if not (app / ('index.html' if f == './' else f)).resolve().exists()]
+          assert files and not missing, missing
+          PY
           ! test -e _site-release/web/pdf-tools
+          # The web app's German and Russian dictionaries: same keys, every {0} placeholder kept, plurals as objects.
+          node --input-type=module -e "
+            const [de, ru] = await Promise.all(['de', 'ru'].map(async (c) => (await import('./site/app/js/locales/' + c + '.js')).default));
+            const ph = (s) => (s.match(/\\{\\d\\}/g) || []).sort().join();
+            const bad = [];
+            for (const [name, d, o] of [['de', de, ru], ['ru', ru, de]]) for (const [k, v] of Object.entries(d)) {
+              if (!(k in o)) bad.push(name + ' only: ' + k);
+              if (typeof v === 'string' && ph(v) !== ph(k)) bad.push(name + ' placeholders: ' + k);
+              if (typeof v === 'object' && !(v.one && v.other)) bad.push(name + ' plural forms: ' + k);
+            }
+            if (bad.length) { console.error(bad.join('\\n')); process.exit(1); }
+            console.log('locales ok:', Object.keys(de).length, 'strings');"
 
       - name: Generate site from the rigvet/rigvet release
         env:

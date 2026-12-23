@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "Rigvet web app",
+  "short_name": "Rigvet",
+  "description": "Vet your device in the browser: system, battery, CPU, GPU, memory, displays, network speed, storage benchmark, device tests and developer tools. Runs locally.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "orientation": "any",
+  "background_color": "#0F0F0F",
+  "theme_color": "#0F0F0F",
+  "categories": ["utilities", "developer", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "../favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Device check", "url": "./#/check", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Speed test", "url": "./#/speedtest", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Developer toolbox", "url": "./#/toolbox", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
